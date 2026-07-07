@@ -1,0 +1,28 @@
+.page{display:flex;flex-direction:column;gap:18px}
+.topRow{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.pageTitle{font-size:1.3rem;font-weight:700;letter-spacing:-0.02em}
+.pageSub{font-size:0.82rem;color:var(--ink-3);margin-top:3px}
+.formCard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px}
+.formTitle{font-size:0.92rem;font-weight:600;margin-bottom:14px}
+.fg{display:flex;flex-direction:column}
+.fFoot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.emptyFull{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:60px 24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);color:var(--ink-3);text-align:center}
+.emptyTitle{font-size:0.92rem;font-weight:600;color:var(--ink-2)}
+.emptySub{font-size:0.8rem;max-width:340px;line-height:1.55}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:box-shadow 0.15s}
+.card:hover,.cardOpen{box-shadow:var(--shadow)}
+.cardHead{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;user-select:none}
+.cDate{width:42px;height:42px;background:var(--ink);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.cDay{font-size:1rem;font-weight:700;line-height:1}
+.cMon{font-size:0.55rem;text-transform:uppercase;letter-spacing:0.06em;opacity:0.6;margin-top:2px}
+.cTitle{font-size:0.9rem;font-weight:600}
+.cSub{font-size:0.75rem;color:var(--ink-3);margin-top:2px}
+.cChips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cActions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chevron{background:transparent;border:none;color:var(--ink-3);cursor:pointer;padding:4px;display:flex;border-radius:var(--r-sm);transition:background 0.12s}
+.chevron:hover{background:var(--bg)}
+.cardBody{border-top:1px solid var(--border-2);padding:16px;background:var(--surface-2)}
+.minutesText{font-size:0.875rem;color:var(--ink-2);line-height:1.75;white-space:pre-wrap;border-left:3px solid var(--border);padding-left:14px}
+.minutesEmpty{font-size:0.82rem;color:var(--ink-3);font-style:italic}
+.editFoot{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}

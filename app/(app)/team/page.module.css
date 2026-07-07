@@ -1,0 +1,144 @@
+.page { display:flex; flex-direction:column; gap:18px; }
+.topRow { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.pageTitle { font-size:1.3rem; font-weight:700; letter-spacing:-0.02em; }
+.pageSub { font-size:0.82rem; color:var(--ink-3); margin-top:3px; }
+
+/* ── Filter bar ── */
+.filterBar { display:flex; flex-direction:column; gap:10px; }
+.search { display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:8px 13px; }
+.search input { flex:1; border:none; background:none; font-size:0.85rem; color:var(--ink); font-family:inherit; }
+.search input:focus { outline:none; }
+.search input::placeholder { color:var(--ink-3); }
+.deptPills { display:flex; flex-wrap:wrap; gap:6px; }
+.pill { padding:5px 12px; border-radius:99px; font-size:0.76rem; font-weight:500; border:1.5px solid var(--border); background:var(--surface); color:var(--ink-2); cursor:pointer; font-family:inherit; transition:all 0.12s; }
+.pill:hover { border-color:var(--ink-3); color:var(--ink); }
+.pillOn { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* ── Layout ── */
+.layout { display:grid; gap:20px; }
+@media (min-width:960px) { .layout { grid-template-columns:1fr 310px; align-items:start; } }
+
+.deptList { display:flex; flex-direction:column; gap:14px; }
+.loading { padding:32px; text-align:center; font-size:0.82rem; color:var(--ink-3); }
+
+/* ── Department section ── */
+.deptSection { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; }
+.deptHeader { width:100%; display:flex; align-items:center; gap:10px; padding:12px 16px; background:none; border:none; cursor:pointer; font-family:inherit; text-align:left; transition:background 0.12s; }
+.deptHeader:hover { background:var(--bg); }
+.deptStripe { width:4px; height:20px; border-radius:99px; flex-shrink:0; }
+.deptName { font-size:0.88rem; font-weight:700; color:var(--ink); flex:1; }
+.deptCount { font-size:0.72rem; color:var(--ink-3); background:var(--bg); border:1px solid var(--border); padding:2px 8px; border-radius:99px; font-weight:600; }
+.memberGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:10px; padding:12px 14px 14px; border-top:1px solid var(--border-2); background:var(--surface-2); }
+
+/* ── Member card ── */
+.mCard { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--r-lg); padding:16px 12px 12px; display:flex; flex-direction:column; align-items:center; text-align:center; cursor:pointer; gap:4px; transition:all 0.15s; position:relative; }
+.mCard:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); border-color:var(--ink-3); }
+.mCardSel { border-color:var(--ink); box-shadow:var(--shadow-md); }
+.avWrap { position:relative; margin-bottom:6px; }
+.av { width:52px; height:52px; border-radius:99px; font-size:0.85rem; font-weight:700; display:flex; align-items:center; justify-content:center; letter-spacing:0.02em; }
+.leaderBadge { position:absolute; bottom:-2px; right:-2px; width:18px; height:18px; border-radius:99px; font-size:0.55rem; color:#fff; display:flex; align-items:center; justify-content:center; border:2px solid var(--surface); line-height:1; }
+.mName { font-size:0.82rem; font-weight:700; color:var(--ink); line-height:1.25; }
+.mRole { font-size:0.68rem; color:var(--ink-2); font-weight:500; line-height:1.3; }
+.mProg { font-size:0.65rem; color:var(--ink-3); margin-top:1px; }
+.mStats { display:flex; align-items:center; gap:5px; font-size:0.68rem; color:var(--ink-3); border-top:1px solid var(--border-2); width:100%; justify-content:center; padding-top:8px; margin-top:6px; }
+.mStats em { font-style:normal; opacity:0.65; }
+.dot { width:3px; height:3px; border-radius:50%; background:var(--border); }
+
+/* ── Desktop sidebar panel (hidden on mobile) ── */
+.panel {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); overflow:hidden;
+  position:sticky; top:68px;
+  max-height:calc(100vh - 90px); overflow-y:auto;
+  display:none;
+}
+@media (min-width:960px) { .panel { display:block; } }
+
+/* ── Mobile bottom sheet overlay ── */
+.sheetOverlay {
+  display:none;
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.5);
+  z-index:600;
+}
+
+/* ── Mobile bottom sheet container ── */
+.bottomSheet {
+  display:none;
+  position:fixed;
+  bottom:0; left:0; right:0;
+  background:var(--surface);
+  border-radius:20px 20px 0 0;
+  box-shadow:0 -12px 40px rgba(0,0,0,0.22);
+  z-index:700;
+  max-height:82vh;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+@keyframes slideSheet {
+  from { transform:translateY(100%); }
+  to   { transform:translateY(0); }
+}
+
+/* Show both only on mobile */
+@media (max-width:959px) {
+  .sheetOverlay { display:block; }
+  .bottomSheet  { display:flex; animation:slideSheet 0.3s cubic-bezier(0.32,0.72,0,1); }
+}
+
+/* Handle bar inside sheet */
+.sheetHandle {
+  width:40px; height:4px; border-radius:99px;
+  background:var(--border);
+  margin:12px auto 4px;
+  flex-shrink:0;
+}
+
+/* Scrollable content inside sheet */
+.sheetBody {
+  flex:1;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+
+/* ── Shared panel internals (used by both desktop panel & mobile sheet) ── */
+.panelBanner {
+  height:80px; position:relative;
+  display:flex; align-items:flex-end;
+  flex-shrink:0;
+}
+.panelClose {
+  position:absolute; top:10px; right:12px;
+  background:rgba(255,255,255,0.2); border:none;
+  color:#fff; width:30px; height:30px; border-radius:99px;
+  font-size:0.82rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:background 0.12s; font-family:inherit;
+}
+.panelClose:hover { background:rgba(255,255,255,0.35); }
+.panelAv {
+  position:absolute; bottom:-26px; left:20px;
+  width:56px; height:56px; border-radius:99px;
+  background:rgba(255,255,255,0.18); color:#fff;
+  font-size:0.95rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  border:3px solid var(--surface); letter-spacing:0.02em;
+}
+.panelBody { padding:34px 18px 20px 18px; }
+.panelName { font-size:1.05rem; font-weight:700; color:var(--ink); letter-spacing:-0.01em; }
+.panelRole { font-size:0.78rem; font-weight:600; margin-top:2px; }
+.panelMeta { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px; }
+.panelDept { font-size:0.7rem; font-weight:600; padding:3px 10px; border-radius:99px; }
+.panelBio { font-size:0.81rem; color:var(--ink-2); line-height:1.65; margin-bottom:14px; }
+.panelStats { display:flex; background:var(--surface-2); border-radius:var(--r); border:1px solid var(--border-2); overflow:hidden; margin-bottom:14px; }
+.pStat { flex:1; padding:11px 8px; text-align:center; border-right:1px solid var(--border-2); }
+.pStat:last-child { border-right:none; }
+.pStatV { font-size:1.1rem; font-weight:700; color:var(--ink); }
+.pStatL { font-size:0.6rem; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.04em; margin-top:2px; }
+.pRow { margin-bottom:12px; }
+.pLabel { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-3); display:block; margin-bottom:3px; }
+.pVal { font-size:0.82rem; color:var(--ink-2); }
+.contactLink { display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--ink); text-decoration:none; padding:2px 0; transition:color 0.12s; }
+.contactLink:hover { color:var(--ink-2); }

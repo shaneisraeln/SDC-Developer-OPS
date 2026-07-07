@@ -1,0 +1,28 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 24px;
+}
+.card {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%;
+}
+.logo {
+  width: 38px; height: 38px;
+  background: var(--ink); border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.brandName { font-size: 1rem; font-weight: 700; color: var(--ink); }
+.brandSub  { font-size: 0.72rem; color: var(--ink-3); margin-top: 1px; }
