@@ -18,6 +18,7 @@ export async function GET() {
       phone               TEXT,
       dob                 TEXT,
       department          TEXT,
+      email               TEXT,
       bio                 TEXT,
       status              TEXT DEFAULT 'offline',
       can_mark_attendance BOOLEAN DEFAULT false,
@@ -87,18 +88,18 @@ export async function GET() {
   for (const m of MEMBERS) {
     await sql`
       INSERT INTO members
-        (id, name, initials, register_number, year, phone, dob, department, bio,
+        (id, name, initials, register_number, year, phone, dob, department, email, bio,
          status, can_mark_attendance, is_admin, position, sdc_team)
       VALUES (
         ${m.id}, ${m.name}, ${m.initials}, ${m.register_number}, ${m.year},
-        ${m.phone || null}, ${m.dob || null}, ${m.department}, ${m.bio},
+        ${m.phone || null}, ${m.dob || null}, ${m.department}, ${m.email || null}, ${m.bio},
         'offline', ${m.can_mark_attendance}, ${m.is_admin}, ${m.position}, ${m.team}
       )
       ON CONFLICT (id) DO UPDATE SET
         name = EXCLUDED.name, initials = EXCLUDED.initials,
         register_number = EXCLUDED.register_number, year = EXCLUDED.year,
         phone = EXCLUDED.phone, dob = EXCLUDED.dob, department = EXCLUDED.department,
-        bio = EXCLUDED.bio, can_mark_attendance = EXCLUDED.can_mark_attendance,
+        email = EXCLUDED.email, bio = EXCLUDED.bio, can_mark_attendance = EXCLUDED.can_mark_attendance,
         is_admin = EXCLUDED.is_admin, position = EXCLUDED.position,
         sdc_team = EXCLUDED.sdc_team
     `

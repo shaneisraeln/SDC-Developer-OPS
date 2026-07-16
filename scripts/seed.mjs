@@ -61,11 +61,11 @@ async function run() {
   for (const m of MEMBERS) {
     await sql`
       INSERT INTO members
-        (id, name, initials, register_number, year, phone, dob, department, bio,
+        (id, name, initials, register_number, year, phone, dob, department, email, bio,
          status, can_mark_attendance, is_admin, position, sdc_team)
       VALUES (
         ${m.id}, ${m.name}, ${m.initials}, ${m.register_number}, ${m.year},
-        ${m.phone || null}, ${m.dob || null}, ${m.department}, ${m.bio},
+        ${m.phone || null}, ${m.dob || null}, ${m.department}, ${m.email || null}, ${m.bio},
         'offline', ${m.can_mark_attendance}, ${m.is_admin}, ${m.position}, ${m.team}
       )`
   }

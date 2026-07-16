@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS members (
   phone               TEXT,
   dob                 TEXT,
   department          TEXT,                -- programme, e.g. 'MSC AIML'
+  email               TEXT,
   bio                 TEXT,
   status              TEXT DEFAULT 'offline',
   can_mark_attendance BOOLEAN DEFAULT false,

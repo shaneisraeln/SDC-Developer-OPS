@@ -1,7 +1,7 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useUser, UserButton } from '@clerk/nextjs'
 import {
   LayoutDashboard, CalendarCheck, FileText,
@@ -22,7 +22,35 @@ export default function AppLayout({ children }) {
   const [open, setOpen] = useState(false)
   const { user } = useUser()
   const path = usePathname()
+  const router = useRouter()
   const pageLabel = NAV.find(n => n.href === path)?.label ?? 'SDC'
+
+  // Check if user's email is in the allowed members list
+  const [authChecked, setAuthChecked] = useState(false)
+  useEffect(() => {
+    async function check() {
+      try {
+        const res = await fetch('/api/auth-check')
+        if (res.ok) {
+          const data = await res.json()
+          if (!data.allowed) {
+            router.replace('/unauthorized')
+            return
+          }
+        }
+      } catch { /* ignore network errors during load */ }
+      setAuthChecked(true)
+    }
+    if (user) check()
+  }, [user, router])
+
+  if (!authChecked && user) {
+    return (
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:'100vh', fontSize:'0.9rem', color:'#666' }}>
+        Verifying access…
+      </div>
+    )
+  }
 
   const displayName = user
     ? [user.firstName, user.lastName].filter(Boolean).join(' ') || user.username || ''
