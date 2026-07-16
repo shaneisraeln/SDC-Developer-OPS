@@ -94,16 +94,19 @@
 .emptySub { font-size: 0.8rem; }
 
 .overlay {
-  position: fixed; inset: 0; background: rgba(15,15,15,0.4);
-  display: flex; align-items: flex-start; justify-content: center;
-  padding: 24px 20px; z-index: 100;
-  backdrop-filter: blur(2px); overflow-y: auto;
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15,15,15,0.4);
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .modal {
   background: var(--surface, #fff); border-radius: 14px; width: 100%; max-width: 560px;
   display: flex; flex-direction: column;
   box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-  margin-top: 20px; margin-bottom: 20px;
+  margin: 40px auto;
+  position: relative;
 }
 .mHead {
   display: flex; align-items: center; justify-content: space-between;
