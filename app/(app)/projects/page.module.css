@@ -95,20 +95,22 @@
 
 .overlay {
   position: fixed; inset: 0; background: rgba(15,15,15,0.4);
-  display: flex; align-items: flex-start; justify-content: center; padding: 40px 20px; z-index: 100;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 24px 20px; z-index: 100;
   backdrop-filter: blur(2px); overflow-y: auto;
 }
 .modal {
   background: var(--surface, #fff); border-radius: 14px; width: 100%; max-width: 560px;
-  max-height: none; display: flex; flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.25); margin: auto 0;
+  display: flex; flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  margin-top: 20px; margin-bottom: 20px;
 }
 .mHead {
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px 18px; border-bottom: 1px solid var(--border);
 }
 .mHead h3 { font-size: 1rem; font-weight: 600; }
-.mBody { padding: 18px; overflow-y: auto; max-height: 70vh; display: flex; flex-direction: column; gap: 14px; }
+.mBody { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
 .fGroup { display: flex; flex-direction: column; gap: 5px; }
 .fRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
